@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Regenerable embedding cache (rebuilt from data/tools.json)
+data/tool_embeddings.npy
+data/tool_embeddings_names.json

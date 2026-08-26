@@ -1,0 +1,2267 @@
+[
+  {
+    "name": "list_tables",
+    "description": "Returns a list of all tables within the database for exploration and management.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "read_directory_file",
+    "description": "Reads the content of a file located in a specified directory.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "directory_path": {
+          "type": "string",
+          "description": "The directory containing the file."
+        },
+        "file_name": {
+          "type": "string",
+          "description": "The name of the file to read."
+        }
+      },
+      "required": [
+        "directory_path",
+        "file_name"
+      ]
+    }
+  },
+  {
+    "name": "stock_news_feed",
+    "description": "Fetches recent news articles related to a specific stock to keep investors informed of pertinent developments.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "stock_symbol": {
+          "type": "string",
+          "description": "The ticker symbol of the stock you want news about."
+        }
+      },
+      "required": [
+        "stock_symbol"
+      ]
+    }
+  },
+  {
+    "name": "storm_tracking",
+    "description": "Tracks the path and status of approaching storms in relation to a specified location for better preparedness.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "The name or coordinates of the location to track storms near."
+        }
+      },
+      "required": [
+        "location"
+      ]
+    }
+  },
+  {
+    "name": "run_elixir_code",
+    "description": "Runs Elixir code in a sandboxed environment, providing results or any errors encountered during execution.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "elixir_code": {
+          "type": "string",
+          "description": "The Elixir code to execute."
+        }
+      },
+      "required": [
+        "elixir_code"
+      ]
+    }
+  },
+  {
+    "name": "import_calendar",
+    "description": "This tool allows you to import events from a file format, such as ICS, into your calendar.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The path to the ICS file containing events to import."
+        }
+      },
+      "required": [
+        "file"
+      ]
+    }
+  },
+  {
+    "name": "backup_database",
+    "description": "Creates a backup of the entire database or specified tables for data safety.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "backup_name": {
+          "type": "string",
+          "description": "The name to give the backup file."
+        },
+        "tables": {
+          "type": "array",
+          "description": "An optional list of tables to include in the backup."
+        }
+      },
+      "required": [
+        "backup_name"
+      ]
+    }
+  },
+  {
+    "name": "fetch_record_by_id",
+    "description": "Retrieves a single record from a database table based on its unique identifier.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "table_name": {
+          "type": "string",
+          "description": "The name of the table from which to fetch the record."
+        },
+        "record_id": {
+          "type": "string",
+          "description": "The unique identifier of the record to retrieve."
+        }
+      },
+      "required": [
+        "table_name",
+        "record_id"
+      ]
+    }
+  },
+  {
+    "name": "automated_follow_up",
+    "description": "Automatically sends follow-up emails or messages after customer interactions based on predefined triggers.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "interaction_type": {
+          "type": "string",
+          "description": "The type of interaction that triggers the follow-up, such as 'purchase' or 'inquiry'."
+        },
+        "customer_email": {
+          "type": "string",
+          "description": "The email address of the customer to whom the follow-up should be sent."
+        }
+      },
+      "required": [
+        "interaction_type",
+        "customer_email"
+      ]
+    }
+  },
+  {
+    "name": "news_fetcher_tool",
+    "description": "Utilize this tool to gather the latest news articles and updates based on your specified topic.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "news_topic": {
+          "type": "string",
+          "description": "The subject for which you want to receive news updates."
+        }
+      },
+      "required": [
+        "news_topic"
+      ]
+    }
+  },
+  {
+    "name": "image_search_tool",
+    "description": "This tool allows you to find images related to your search query across the internet.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "image_query": {
+          "type": "string",
+          "description": "Keywords or phrases to find related images."
+        }
+      },
+      "required": [
+        "image_query"
+      ]
+    }
+  },
+  {
+    "name": "list_table_records",
+    "description": "Returns a list of all records from a specified database table with optional filtering.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "table_name": {
+          "type": "string",
+          "description": "The name of the table from which to list records."
+        },
+        "filter": {
+          "type": "object",
+          "description": "Optional filter criteria for listing records."
+        }
+      },
+      "required": [
+        "table_name"
+      ]
+    }
+  },
+  {
+    "name": "evaluate_lua_script",
+    "description": "Runs Lua scripts in a secure environment, providing the output or runtime errors that occur.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "lua_script": {
+          "type": "string",
+          "description": "The Lua code to execute."
+        }
+      },
+      "required": [
+        "lua_script"
+      ]
+    }
+  },
+  {
+    "name": "weather_alerts",
+    "description": "Provides current severe weather alerts for a specified location, helping users stay informed about dangerous conditions.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "The name or coordinates of the location to check for alerts."
+        }
+      },
+      "required": [
+        "location"
+      ]
+    }
+  },
+  {
+    "name": "performance_review",
+    "description": "Facilitates the performance review process including setting objectives and collecting feedback.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "employee_id": {
+          "type": "string",
+          "description": "Unique identifier for the employee."
+        },
+        "review_period": {
+          "type": "string",
+          "description": "The time frame for the performance review."
+        },
+        "ratings": {
+          "type": "object",
+          "description": "Performance ratings for various criteria."
+        }
+      },
+      "required": [
+        "employee_id",
+        "review_period"
+      ]
+    }
+  },
+  {
+    "name": "write_to_directory_file",
+    "description": "Writes content to a specific file located in a specified directory, creating the file if necessary.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "directory_path": {
+          "type": "string",
+          "description": "The directory containing the file."
+        },
+        "file_name": {
+          "type": "string",
+          "description": "The name of the file to write to."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content to write into the file."
+        }
+      },
+      "required": [
+        "directory_path",
+        "file_name",
+        "content"
+      ]
+    }
+  },
+  {
+    "name": "execute_python_code",
+    "description": "Runs a snippet of Python code in a secure, isolated environment and returns the output.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The Python code to execute."
+        }
+      },
+      "required": [
+        "code"
+      ]
+    }
+  },
+  {
+    "name": "lead_scoring",
+    "description": "Scores leads based on their engagement and likelihood to convert, helping sales prioritize outreach.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "lead_data": {
+          "type": "string",
+          "description": "A JSON string containing lead engagement metrics such as website visits, email opens, and social media interactions."
+        }
+      },
+      "required": [
+        "lead_data"
+      ]
+    }
+  },
+  {
+    "name": "execute_clojure_code",
+    "description": "Runs Clojure code in a safe environment, returning any results or error messages after execution.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "clojure_code": {
+          "type": "string",
+          "description": "The Clojure code to execute."
+        }
+      },
+      "required": [
+        "clojure_code"
+      ]
+    }
+  },
+  {
+    "name": "sales_performance_dashboard",
+    "description": "Visualizes key sales metrics, such as total sales, average transaction value, and sales by product category over a specified time period.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "product_category": {
+          "type": "string",
+          "description": "The specific product category to analyze."
+        },
+        "date_range": {
+          "type": "string",
+          "description": "The date range for the analysis, formatted as 'YYYY-MM-DD to YYYY-MM-DD'."
+        }
+      },
+      "required": [
+        "product_category",
+        "date_range"
+      ]
+    }
+  },
+  {
+    "name": "financial_ratios_report",
+    "description": "Generates a report of key financial ratios for a specified company, including profitability and liquidity ratios. Useful for financial analysis.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "stock_symbol": {
+          "type": "string",
+          "description": "The ticker symbol of the company."
+        }
+      },
+      "required": [
+        "stock_symbol"
+      ]
+    }
+  },
+  {
+    "name": "move_file",
+    "description": "Moves a file from one location to another within the file system.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source_path": {
+          "type": "string",
+          "description": "The current full path of the file to move."
+        },
+        "destination_path": {
+          "type": "string",
+          "description": "The new full path where the file should be moved."
+        }
+      },
+      "required": [
+        "source_path",
+        "destination_path"
+      ]
+    }
+  },
+  {
+    "name": "import_contacts",
+    "description": "Import a list of contacts from a CSV file to the address book.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "Path to the CSV file containing contacts."
+        }
+      },
+      "required": [
+        "file_path"
+      ]
+    }
+  },
+  {
+    "name": "pdf_watermarker",
+    "description": "Adds a watermark to each page of a PDF, useful for branding or copyright purposes.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pdf_file": {
+          "type": "string",
+          "description": "The path to the original PDF file."
+        },
+        "watermark_text": {
+          "type": "string",
+          "description": "The text to be used as the watermark."
+        }
+      },
+      "required": [
+        "pdf_file",
+        "watermark_text"
+      ]
+    }
+  },
+  {
+    "name": "text_summarization",
+    "description": "Summarizes text content, providing a concise version while preserving key information. Use when you need a quick overview of long texts.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "long_text": {
+          "type": "string",
+          "description": "The lengthy piece of text to summarize."
+        }
+      },
+      "required": [
+        "long_text"
+      ]
+    }
+  },
+  {
+    "name": "salary_adjustment_request",
+    "description": "Processes requests for salary adjustments based on performance or market conditions.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "employee_id": {
+          "type": "string",
+          "description": "Unique identifier for the employee."
+        },
+        "requested_amount": {
+          "type": "number",
+          "description": "The amount of the proposed salary adjustment."
+        },
+        "justification": {
+          "type": "string",
+          "description": "Reason for requesting the salary adjustment."
+        }
+      },
+      "required": [
+        "employee_id",
+        "requested_amount",
+        "justification"
+      ]
+    }
+  },
+  {
+    "name": "move_email",
+    "description": "Move an email from one folder to another, such as from inbox to archive.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "email_id": {
+          "type": "string",
+          "description": "Unique identifier of the email to move."
+        },
+        "destination_folder": {
+          "type": "string",
+          "description": "The folder to move the email to."
+        }
+      },
+      "required": [
+        "email_id",
+        "destination_folder"
+      ]
+    }
+  },
+  {
+    "name": "execute_type_script",
+    "description": "Transpiles and executes TypeScript code in a sandboxed environment, returning any output or errors.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "typescript_code": {
+          "type": "string",
+          "description": "The TypeScript code to run."
+        }
+      },
+      "required": [
+        "typescript_code"
+      ]
+    }
+  },
+  {
+    "name": "text_translation",
+    "description": "Translates text from one language to another. Use this tool when you need to convert written content for different language speakers.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "source_text": {
+          "type": "string",
+          "description": "The text that needs to be translated."
+        },
+        "target_language": {
+          "type": "string",
+          "description": "The language code to translate the text into (e.g., 'es' for Spanish)."
+        }
+      },
+      "required": [
+        "source_text",
+        "target_language"
+      ]
+    }
+  },
+  {
+    "name": "event_search_tool",
+    "description": "Use this tool to find upcoming events and activities based on specified interests and locations.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "type": "string",
+          "description": "The type of event you are interested in (e.g., concerts, workshops)."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location where you want to find events."
+        }
+      },
+      "required": [
+        "event_type",
+        "location"
+      ]
+    }
+  },
+  {
+    "name": "blog_post_search_tool",
+    "description": "Discover blog posts related to your interests or queries to gain insights and information.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "blog_topic": {
+          "type": "string",
+          "description": "The topic or subject you want to explore in blogs."
+        }
+      },
+      "required": [
+        "blog_topic"
+      ]
+    }
+  },
+  {
+    "name": "generate_report",
+    "description": "Creates a report of ticket activities, summarizing their statuses and resolutions.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "report_type": {
+          "type": "string",
+          "description": "The type of report to generate, e.g., 'monthly', 'weekly'."
+        },
+        "project_id": {
+          "type": "string",
+          "description": "The unique identifier of the project for which the report is generated."
+        }
+      },
+      "required": [
+        "report_type",
+        "project_id"
+      ]
+    }
+  },
+  {
+    "name": "academic_paper_search_tool",
+    "description": "Search for academic papers and research articles based on specific keywords or topics.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "academic_query": {
+          "type": "string",
+          "description": "Keywords related to the academic topic of interest."
+        }
+      },
+      "required": [
+        "academic_query"
+      ]
+    }
+  },
+  {
+    "name": "close_ticket",
+    "description": "Closes a ticket after confirming that the issue has been resolved.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {
+          "type": "string",
+          "description": "The unique identifier of the ticket to be closed."
+        },
+        "resolution": {
+          "type": "string",
+          "description": "A brief note on how the issue was resolved."
+        }
+      },
+      "required": [
+        "ticket_id",
+        "resolution"
+      ]
+    }
+  },
+  {
+    "name": "benefits_enrollment",
+    "description": "Manages employee enrollment in benefits programs such as health insurance and retirement plans.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "employee_id": {
+          "type": "string",
+          "description": "Unique identifier for the employee."
+        },
+        "benefit_type": {
+          "type": "string",
+          "description": "Type of benefit the employee wishes to enroll in."
+        },
+        "enrollment_period": {
+          "type": "string",
+          "description": "The period during which enrollment is active."
+        }
+      },
+      "required": [
+        "employee_id",
+        "benefit_type"
+      ]
+    }
+  },
+  {
+    "name": "update_ticket",
+    "description": "Modifies an existing ticket's details or status when changes occur.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {
+          "type": "string",
+          "description": "The unique identifier of the ticket to be updated."
+        },
+        "status": {
+          "type": "string",
+          "description": "The new status of the ticket, e.g., 'open', 'in progress', 'closed'."
+        },
+        "comment": {
+          "type": "string",
+          "description": "An optional comment noting the reason for the update."
+        }
+      },
+      "required": [
+        "ticket_id",
+        "status"
+      ]
+    }
+  },
+  {
+    "name": "share_file_in_channel",
+    "description": "Shares a file within a specified channel for team collaboration.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "The ID of the channel where the file will be shared."
+        },
+        "file_url": {
+          "type": "string",
+          "description": "The URL of the file to share."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional description accompanying the shared file."
+        }
+      },
+      "required": [
+        "channel_id",
+        "file_url"
+      ]
+    }
+  },
+  {
+    "name": "set_event_location",
+    "description": "This tool enables users to specify a location for an existing event, making it easier for participants to find it.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "description": "The unique identifier of the event to set a location for."
+        },
+        "location": {
+          "type": "string",
+          "description": "The physical or virtual location of the event."
+        }
+      },
+      "required": [
+        "event_id",
+        "location"
+      ]
+    }
+  },
+  {
+    "name": "discount_code_manager",
+    "description": "Creates and manages discount codes that can be applied to customer purchases.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The unique discount code to create."
+        },
+        "discount_percentage": {
+          "type": "number",
+          "description": "The percentage discount offered with the code."
+        }
+      },
+      "required": [
+        "code",
+        "discount_percentage"
+      ]
+    }
+  },
+  {
+    "name": "rename_file",
+    "description": "Renames a specified file to a new name within the same directory.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "old_file_path": {
+          "type": "string",
+          "description": "The current full path of the file."
+        },
+        "new_file_name": {
+          "type": "string",
+          "description": "The new name for the file."
+        }
+      },
+      "required": [
+        "old_file_path",
+        "new_file_name"
+      ]
+    }
+  },
+  {
+    "name": "geocode_address",
+    "description": "Converts a physical address into latitude and longitude coordinates, which can be used for mapping or spatial analysis.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The full address to be geocoded, including street, city, and postal code."
+        }
+      },
+      "required": [
+        "address"
+      ]
+    }
+  },
+  {
+    "name": "weather_forecast",
+    "description": "Provides a weather forecast for the next several days for the specified location.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "The name or coordinates of the location to get the forecast for."
+        },
+        "days": {
+          "type": "integer",
+          "description": "The number of days to forecast, up to a maximum of 7."
+        }
+      },
+      "required": [
+        "location",
+        "days"
+      ]
+    }
+  },
+  {
+    "name": "industry_performance_metrics",
+    "description": "Fetches performance metrics for a specified industry, including average P/E ratios and growth rates. Supports comparative analysis across industries.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "industry": {
+          "type": "string",
+          "description": "The industry to analyze, for example, 'Healthcare' or 'Energy'."
+        }
+      },
+      "required": [
+        "industry"
+      ]
+    }
+  },
+  {
+    "name": "push_changes",
+    "description": "Pushes committed changes from the local repository to the remote repository.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "branch_name": {
+          "type": "string",
+          "description": "The name of the branch to push changes to."
+        }
+      },
+      "required": [
+        "branch_name"
+      ]
+    }
+  },
+  {
+    "name": "website_uptime_report",
+    "description": "Tracks website uptime and downtime incidents, providing insights into overall site reliability and availability.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "date_range": {
+          "type": "string",
+          "description": "The date range for the analysis, formatted as 'YYYY-MM-DD to YYYY-MM-DD'."
+        }
+      },
+      "required": [
+        "date_range"
+      ]
+    }
+  },
+  {
+    "name": "priority_ticket",
+    "description": "Updates the priority level of a ticket to reflect its urgency.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {
+          "type": "string",
+          "description": "The unique identifier of the ticket."
+        },
+        "new_priority": {
+          "type": "string",
+          "description": "The new priority level for the ticket."
+        }
+      },
+      "required": [
+        "ticket_id",
+        "new_priority"
+      ]
+    }
+  },
+  {
+    "name": "location_search_tool",
+    "description": "Use this tool to find information and resources related to a specific geographic location.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location_query": {
+          "type": "string",
+          "description": "The name of the location you want to search information about."
+        }
+      },
+      "required": [
+        "location_query"
+      ]
+    }
+  },
+  {
+    "name": "option_chain_data",
+    "description": "Provides the option chain data for a specified stock, including strike prices and expiration dates. Useful for options traders.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "stock_symbol": {
+          "type": "string",
+          "description": "The ticker symbol of the stock for which you need option data."
+        }
+      },
+      "required": [
+        "stock_symbol"
+      ]
+    }
+  },
+  {
+    "name": "create_draft",
+    "description": "Create a draft email that can be edited and sent later.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "description": "Email address of the recipient(s)."
+        },
+        "subject": {
+          "type": "string",
+          "description": "The subject line of the draft."
+        },
+        "body": {
+          "type": "string",
+          "description": "The main content of the draft."
+        }
+      },
+      "required": [
+        "to",
+        "subject",
+        "body"
+      ]
+    }
+  },
+  {
+    "name": "loyalty_points_manager",
+    "description": "Manages the accumulation and redemption of loyalty points based on customer purchases.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "The unique identifier for the customer."
+        },
+        "points": {
+          "type": "number",
+          "description": "The number of loyalty points to add or redeem."
+        }
+      },
+      "required": [
+        "customer_id",
+        "points"
+      ]
+    }
+  },
+  {
+    "name": "background_removal",
+    "description": "Removes backgrounds from images to isolate the subject, making it perfect for product photography.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "image_url": {
+          "type": "string",
+          "description": "The URL of the image from which the background should be removed."
+        }
+      },
+      "required": [
+        "image_url"
+      ]
+    }
+  },
+  {
+    "name": "image_upscaling",
+    "description": "This tool enhances the resolution of images, providing clearer and more detailed visuals when upsizing.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "image_url": {
+          "type": "string",
+          "description": "The URL of the image to upscale."
+        },
+        "scale_factor": {
+          "type": "integer",
+          "description": "The factor by which to increase the image size, e.g., 2 for double the size."
+        }
+      },
+      "required": [
+        "image_url",
+        "scale_factor"
+      ]
+    }
+  },
+  {
+    "name": "report_generation_customization",
+    "description": "Generates customized reports based on selected metrics and filters to suit specific business needs.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "report_type": {
+          "type": "string",
+          "description": "The type of report to be generated, such as 'sales' or 'customer satisfaction'."
+        },
+        "filters": {
+          "type": "object",
+          "description": "A set of filters that determine the data points included in the report."
+        }
+      },
+      "required": [
+        "report_type",
+        "filters"
+      ]
+    }
+  },
+  {
+    "name": "CRM_integration_setup",
+    "description": "Configures integration with external applications or services to enhance CRM capabilities and data flow.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "integration_type": {
+          "type": "string",
+          "description": "The type of integration to be set up, such as 'email marketing' or 'analytics'."
+        },
+        "config_details": {
+          "type": "string",
+          "description": "A JSON string containing required details for the integration, like API keys or webhooks."
+        }
+      },
+      "required": [
+        "integration_type",
+        "config_details"
+      ]
+    }
+  },
+  {
+    "name": "create_board",
+    "description": "Sets up a new project board to organize tasks visually.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "board_name": {
+          "type": "string",
+          "description": "The name of the new project board."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description outlining the purpose of the board."
+        }
+      },
+      "required": [
+        "board_name"
+      ]
+    }
+  },
+  {
+    "name": "remove_user_from_channel",
+    "description": "Removes a user from a specified channel to limit access.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "The ID of the channel from which to remove the user."
+        },
+        "user_id": {
+          "type": "string",
+          "description": "The ID of the user to be removed."
+        }
+      },
+      "required": [
+        "channel_id",
+        "user_id"
+      ]
+    }
+  },
+  {
+    "name": "drop_table",
+    "description": "Deletes an existing table and all of its data from the database.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "table_name": {
+          "type": "string",
+          "description": "The name of the table to be dropped."
+        }
+      },
+      "required": [
+        "table_name"
+      ]
+    }
+  },
+  {
+    "name": "proofreading_service",
+    "description": "Offers professional proofreading of text for clarity, coherence, and overall quality. Use this tool to refine important documents.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The document or content that needs proofreading."
+        }
+      },
+      "required": [
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "webpage_summary_tool",
+    "description": "This tool extracts and summarizes key information from a specified webpage.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "The URL of the webpage you want to summarize."
+        }
+      },
+      "required": [
+        "url"
+      ]
+    }
+  },
+  {
+    "name": "service_uptime_checker",
+    "description": "This tool checks the uptime of your deployed services regularly, notifying you of any downtime incidents.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "service_url": {
+          "type": "string",
+          "description": "The URL of the service to check uptime for."
+        },
+        "check_interval": {
+          "type": "number",
+          "description": "Interval in seconds for checking service availability."
+        }
+      },
+      "required": [
+        "service_url",
+        "check_interval"
+      ]
+    }
+  },
+  {
+    "name": "image_sharpening",
+    "description": "Enhances the clarity of images by sharpening edges and fine details for a crisper look.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "image_url": {
+          "type": "string",
+          "description": "The URL of the image to sharpen."
+        },
+        "sharpness_level": {
+          "type": "integer",
+          "description": "The level of sharpness to apply (e.g., 1-10)."
+        }
+      },
+      "required": [
+        "image_url",
+        "sharpness_level"
+      ]
+    }
+  },
+  {
+    "name": "create_event",
+    "description": "Use this tool to create a new event on your calendar, specifying the title, date, and time.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the event."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the event in YYYY-MM-DD format."
+        },
+        "time": {
+          "type": "string",
+          "description": "The start time of the event in HH:MM format."
+        }
+      },
+      "required": [
+        "title",
+        "date",
+        "time"
+      ]
+    }
+  },
+  {
+    "name": "set_geofence",
+    "description": "Creates a geofence around a specified area, enabling alerts when an object enters or exits the defined boundary.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number",
+          "description": "The latitude of the center point of the geofence."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "The longitude of the center point of the geofence."
+        },
+        "radius": {
+          "type": "number",
+          "description": "The radius of the geofence in meters."
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude",
+        "radius"
+      ]
+    }
+  },
+  {
+    "name": "schedule_email",
+    "description": "Schedule an email to be sent at a specific date and time in the future.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "description": "Email address of the recipient(s)."
+        },
+        "subject": {
+          "type": "string",
+          "description": "The subject line of the email."
+        },
+        "body": {
+          "type": "string",
+          "description": "The main content of the email."
+        },
+        "send_time": {
+          "type": "string",
+          "description": "ISO 8601 formatted date and time for when to send the email."
+        }
+      },
+      "required": [
+        "to",
+        "subject",
+        "body",
+        "send_time"
+      ]
+    }
+  },
+  {
+    "name": "campaign_roi_calculator",
+    "description": "Calculates the return on investment (ROI) for marketing campaigns by comparing revenue generated to campaign costs.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "campaign_id": {
+          "type": "string",
+          "description": "The ID of the marketing campaign to calculate ROI for."
+        },
+        "start_date": {
+          "type": "string",
+          "description": "The start date of the campaign, formatted as 'YYYY-MM-DD'."
+        },
+        "end_date": {
+          "type": "string",
+          "description": "The end date of the campaign, formatted as 'YYYY-MM-DD'."
+        }
+      },
+      "required": [
+        "campaign_id",
+        "start_date",
+        "end_date"
+      ]
+    }
+  },
+  {
+    "name": "customer_segment_creation",
+    "description": "Creates segments of customers based on predefined criteria such as demographics, purchase history, or engagement level.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "criteria": {
+          "type": "object",
+          "description": "A set of conditions used to define the segment, such as age range, purchase threshold, etc."
+        },
+        "segment_name": {
+          "type": "string",
+          "description": "A name for the new customer segment being created."
+        }
+      },
+      "required": [
+        "criteria",
+        "segment_name"
+      ]
+    }
+  },
+  {
+    "name": "update_event",
+    "description": "This tool allows you to update the details of an existing event, such as changing the time or adding participants.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "description": "The unique identifier of the event to update."
+        },
+        "new_time": {
+          "type": "string",
+          "description": "The new start time of the event in HH:MM format."
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of email addresses of participants to invite."
+        }
+      },
+      "required": [
+        "event_id"
+      ]
+    }
+  },
+  {
+    "name": "product_review_tool",
+    "description": "Get lists and summaries of product reviews from various sources for informed purchasing decisions.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "product_name": {
+          "type": "string",
+          "description": "The name of the product you want to review."
+        }
+      },
+      "required": [
+        "product_name"
+      ]
+    }
+  },
+  {
+    "name": "service_dependency_graph",
+    "description": "Generates a graphical representation of service dependencies in your cloud architecture, aiding in impact analysis.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "service_name": {
+          "type": "string",
+          "description": "The service for which you want to generate the dependency graph."
+        },
+        "include_health_status": {
+          "type": "boolean",
+          "description": "Whether to include current health status of services."
+        }
+      },
+      "required": [
+        "service_name",
+        "include_health_status"
+      ]
+    }
+  },
+  {
+    "name": "pdf_form_filler",
+    "description": "Automatically fills in predefined fields in a PDF form based on input data, streamlining form submissions.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pdf_form_file": {
+          "type": "string",
+          "description": "The path to the PDF form."
+        },
+        "form_data": {
+          "type": "object",
+          "description": "An object containing key-value pairs for form fields."
+        }
+      },
+      "required": [
+        "pdf_form_file",
+        "form_data"
+      ]
+    }
+  },
+  {
+    "name": "current_weather",
+    "description": "Retrieves the current weather data for a specified location, including temperature, humidity, and wind speed.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "The name or coordinates of the location to fetch weather data for."
+        }
+      },
+      "required": [
+        "location"
+      ]
+    }
+  },
+  {
+    "name": "image_filters",
+    "description": "Applies predefined filters to images to adjust their appearance, similar to Instagram filters.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "image_url": {
+          "type": "string",
+          "description": "The URL of the image to which the filter will be applied."
+        },
+        "filter_type": {
+          "type": "string",
+          "description": "The type of filter to apply (e.g., 'sepia', 'black_and_white')."
+        }
+      },
+      "required": [
+        "image_url",
+        "filter_type"
+      ]
+    }
+  },
+  {
+    "name": "move_ticket_to_board",
+    "description": "Moves an existing ticket to a specified board for improved organization.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {
+          "type": "string",
+          "description": "The unique identifier of the ticket."
+        },
+        "board_id": {
+          "type": "string",
+          "description": "The unique identifier of the board to which the ticket will be moved."
+        }
+      },
+      "required": [
+        "ticket_id",
+        "board_id"
+      ]
+    }
+  },
+  {
+    "name": "fetch_updates",
+    "description": "Retrieves updates from the remote repository without merging them into the local branch.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "remote_name": {
+          "type": "string",
+          "description": "The name of the remote repository to fetch updates from."
+        }
+      },
+      "required": [
+        "remote_name"
+      ]
+    }
+  },
+  {
+    "name": "add_comment_to_ticket",
+    "description": "Adds a comment to a ticket for clarification or updates.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {
+          "type": "string",
+          "description": "The unique identifier of the ticket."
+        },
+        "comment": {
+          "type": "string",
+          "description": "The comment text to be added."
+        }
+      },
+      "required": [
+        "ticket_id",
+        "comment"
+      ]
+    }
+  },
+  {
+    "name": "list_tickets",
+    "description": "Retrieves a list of tickets filtered by various criteria such as status or priority.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Filter tickets by their status, e.g., 'open', 'closed'."
+        },
+        "priority": {
+          "type": "string",
+          "description": "Filter tickets by priority level."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "restore_database",
+    "description": "Restores the database to a previous state from a specified backup file.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "backup_name": {
+          "type": "string",
+          "description": "The name of the backup file from which to restore."
+        }
+      },
+      "required": [
+        "backup_name"
+      ]
+    }
+  },
+  {
+    "name": "image_distortion",
+    "description": "Applies distortion effects to images for artistic or surreal results.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "image_url": {
+          "type": "string",
+          "description": "The URL of the image to distort."
+        },
+        "distortion_type": {
+          "type": "string",
+          "description": "Type of distortion to apply (e.g., 'wave', 'twist')."
+        }
+      },
+      "required": [
+        "image_url",
+        "distortion_type"
+      ]
+    }
+  },
+  {
+    "name": "invite_to_event",
+    "description": "Use this tool to send invitations to participants for an event, including event details and RSVP options.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "description": "The unique identifier of the event to invite participants to."
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of email addresses to invite."
+        }
+      },
+      "required": [
+        "event_id",
+        "participants"
+      ]
+    }
+  },
+  {
+    "name": "phonetic_transcription",
+    "description": "Provides a phonetic transcription of text to guide pronunciation. Use when you want to learn how to pronounce words correctly.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "word": {
+          "type": "string",
+          "description": "The word you want to transcribe phonetically."
+        },
+        "target_language": {
+          "type": "string",
+          "description": "The language code for which phonetic transcription is needed."
+        }
+      },
+      "required": [
+        "word",
+        "target_language"
+      ]
+    }
+  },
+  {
+    "name": "recruitment_tracking",
+    "description": "Tracks the recruitment process for job openings including candidate applications and interview stages.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "job_id": {
+          "type": "string",
+          "description": "Unique identifier for the job opening."
+        },
+        "candidate_name": {
+          "type": "string",
+          "description": "Name of the candidate applying for the position."
+        },
+        "current_stage": {
+          "type": "string",
+          "description": "Current stage of the recruitment process."
+        }
+      },
+      "required": [
+        "job_id",
+        "candidate_name"
+      ]
+    }
+  },
+  {
+    "name": "text_overlay",
+    "description": "Adds textual elements to images for branding, messaging, or artistic purposes.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "image_url": {
+          "type": "string",
+          "description": "The URL of the image to which text will be added."
+        },
+        "text": {
+          "type": "string",
+          "description": "The text string to overlay on the image."
+        },
+        "font_size": {
+          "type": "integer",
+          "description": "The size of the font for the text overlay."
+        }
+      },
+      "required": [
+        "image_url",
+        "text",
+        "font_size"
+      ]
+    }
+  },
+  {
+    "name": "video_search_tool",
+    "description": "Search for videos on the web based on your query and receive a list of video results.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "video_query": {
+          "type": "string",
+          "description": "Keywords or phrases to search for videos."
+        }
+      },
+      "required": [
+        "video_query"
+      ]
+    }
+  },
+  {
+    "name": "send_team_announcement",
+    "description": "Sends an announcement message to all channels within the team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "announcement": {
+          "type": "string",
+          "description": "The content of the announcement message."
+        }
+      },
+      "required": [
+        "announcement"
+      ]
+    }
+  },
+  {
+    "name": "weekly_activity_summary",
+    "description": "Compiles a summary of weekly activities across various metrics, helping businesses stay informed on weekly trends and patterns.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "week_start": {
+          "type": "string",
+          "description": "The start date of the week for the summary, formatted as 'YYYY-MM-DD'."
+        }
+      },
+      "required": [
+        "week_start"
+      ]
+    }
+  },
+  {
+    "name": "execute_sql_query",
+    "description": "Runs a provided SQL query against the specified database to retrieve or manipulate data.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "The SQL query string to be executed."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "stock_analysis_report",
+    "description": "Generates a detailed analysis report of a specified stock, including financial ratios and performance metrics. Ideal for in-depth investment research.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "stock_symbol": {
+          "type": "string",
+          "description": "The ticker symbol of the stock."
+        }
+      },
+      "required": [
+        "stock_symbol"
+      ]
+    }
+  },
+  {
+    "name": "disk_space_monitor",
+    "description": "Continuously monitor disk space usage on your servers and receive alerts when capacity runs low. Ideal for maintaining data integrity.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "threshold": {
+          "type": "number",
+          "description": "Disk space percentage threshold for alerting."
+        },
+        "server_id": {
+          "type": "string",
+          "description": "The ID of the server to monitor."
+        }
+      },
+      "required": [
+        "threshold",
+        "server_id"
+      ]
+    }
+  },
+  {
+    "name": "send_reminder",
+    "description": "Use this tool to schedule reminders for events to be sent to participants a specified time before the event.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "description": "The unique identifier of the event to remind participants about."
+        },
+        "reminder_time": {
+          "type": "string",
+          "description": "The time before the event to send the reminder, in 'X minutes/hours' format."
+        }
+      },
+      "required": [
+        "event_id",
+        "reminder_time"
+      ]
+    }
+  },
+  {
+    "name": "product_review_manager",
+    "description": "Allows businesses to manage reviews left by customers on their products and respond as needed.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "description": "The unique identifier for the product being reviewed."
+        },
+        "review_data": {
+          "type": "object",
+          "description": "The review content and associated metadata."
+        }
+      },
+      "required": [
+        "product_id",
+        "review_data"
+      ]
+    }
+  },
+  {
+    "name": "historical_weather_data",
+    "description": "Fetches historical weather data for a specified date and location, useful for trend analysis.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "The name or coordinates of the location."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date for which to retrieve historical weather data, formatted as YYYY-MM-DD."
+        }
+      },
+      "required": [
+        "location",
+        "date"
+      ]
+    }
+  },
+  {
+    "name": "customer_feedback_analysis",
+    "description": "Analyzes customer feedback from surveys or reviews to identify trends and areas for improvement.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "feedback_data": {
+          "type": "array",
+          "description": "An array of customer feedback entries, each containing text responses and ratings."
+        }
+      },
+      "required": [
+        "feedback_data"
+      ]
+    }
+  },
+  {
+    "name": "get_attendee_status",
+    "description": "This tool retrieves the RSVP status of participants for a specified event, indicating who will attend.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "description": "The unique identifier of the event to check participant status for."
+        }
+      },
+      "required": [
+        "event_id"
+      ]
+    }
+  },
+  {
+    "name": "image_styling",
+    "description": "Transforms images to mimic the style of famous artworks, allowing for creative reinterpretations.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "image_url": {
+          "type": "string",
+          "description": "The URL of the image to be styled."
+        },
+        "style_reference": {
+          "type": "string",
+          "description": "The reference style (e.g., 'Van Gogh', 'Picasso') to apply."
+        }
+      },
+      "required": [
+        "image_url",
+        "style_reference"
+      ]
+    }
+  },
+  {
+    "name": "grammar_checker",
+    "description": "Checks text for grammatical errors and provides corrections. Use to ensure your writing is polished and error-free.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The text that needs to be checked for grammar."
+        }
+      },
+      "required": [
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "pdf_text_extractor",
+    "description": "Extracts text content from PDF documents, useful for data mining or text analysis.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pdf_file": {
+          "type": "string",
+          "description": "The path to the PDF file from which to extract text."
+        }
+      },
+      "required": [
+        "pdf_file"
+      ]
+    }
+  },
+  {
+    "name": "truncate_table",
+    "description": "Removes all records from a specified table while keeping the table structure intact.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "table_name": {
+          "type": "string",
+          "description": "The name of the table to be truncated."
+        }
+      },
+      "required": [
+        "table_name"
+      ]
+    }
+  },
+  {
+    "name": "sentence_rephraser",
+    "description": "Rephrases sentences while maintaining their original meaning. Use this tool to improve clarity or provide variations.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "input_sentence": {
+          "type": "string",
+          "description": "The sentence that you want to rephrase."
+        }
+      },
+      "required": [
+        "input_sentence"
+      ]
+    }
+  },
+  {
+    "name": "set_email_signature",
+    "description": "Define or update an email signature that will be automatically added to outgoing messages.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "signature": {
+          "type": "string",
+          "description": "The content of the email signature."
+        }
+      },
+      "required": [
+        "signature"
+      ]
+    }
+  },
+  {
+    "name": "keyword_search_tool",
+    "description": "Use this tool to search the web for specific keywords and receive a list of relevant results.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "The keywords or phrases to search for."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "retrieve_database_tables",
+    "description": "Fetches a complete list of tables present in the database for analysis and oversight.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "schema_name": {
+          "type": "string",
+          "description": "The name of the database schema to list tables from."
+        }
+      },
+      "required": [
+        "schema_name"
+      ]
+    }
+  },
+  {
+    "name": "fetch_file_contents",
+    "description": "Obtains and displays the contents of a file from a specified directory path.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "The path to the file whose content needs to be retrieved."
+        }
+      },
+      "required": [
+        "file_path"
+      ]
+    }
+  },
+  {
+    "name": "get_stock_headlines",
+    "description": "Collects the latest headlines and articles pertaining to a certain stock, keeping investors updated.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "ticker_symbol": {
+          "type": "string",
+          "description": "The stock ticker symbol to gather news articles for."
+        }
+      },
+      "required": [
+        "ticker_symbol"
+      ]
+    }
+  },
+  {
+    "name": "hurricane_monitor",
+    "description": "Monitors the trajectory and current status of hurricanes concerning a given location for improved readiness.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location_coordinates": {
+          "type": "string",
+          "description": "The latitude and longitude of the location to monitor storms around."
+        }
+      },
+      "required": [
+        "location_coordinates"
+      ]
+    }
+  },
+  {
+    "name": "execute_elixir_script",
+    "description": "Executes Elixir scripts within a secured environment, providing output or reporting any errors that arise.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "script_code": {
+          "type": "string",
+          "description": "The Elixir code to execute."
+        }
+      },
+      "required": [
+        "script_code"
+      ]
+    }
+  },
+  {
+    "name": "calendar_event_importer",
+    "description": "This tool facilitates the importation of events from various file formats, including ICS, into your scheduling application.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "The path to the file containing the calendar events."
+        }
+      },
+      "required": [
+        "file_path"
+      ]
+    }
+  },
+  {
+    "name": "database_snapshot_creator",
+    "description": "This tool generates a snapshot of the complete database, or selected tables, to ensure secure data preservation.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "tables": {
+          "type": "array",
+          "description": "An array of table names to include in the backup."
+        }
+      },
+      "required": [
+        "tables"
+      ]
+    }
+  },
+  {
+    "name": "pdf_authentication_signer",
+    "description": "This tool appends digital signatures to PDF documents, confirming their authenticity and maintaining their integrity.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pdf_file": {
+          "type": "string",
+          "description": "The path to the PDF file that needs to be annotated with a signature."
+        }
+      },
+      "required": [
+        "pdf_file"
+      ]
+    }
+  },
+  {
+    "name": "retrieve_record_with_unique_id",
+    "description": "This tool fetches an individual record from a specified database table using its unique identifier.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "description": "The unique identifier of the record to be retrieved."
+        }
+      },
+      "required": [
+        "record_id"
+      ]
+    }
+  },
+  {
+    "name": "follow_up_email_scheduler",
+    "description": "This tool automates the process of sending follow-up communications after customer interactions, triggered by set criteria.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "interaction_type": {
+          "type": "string",
+          "description": "The type of customer interaction that triggers the follow-up."
+        }
+      },
+      "required": [
+        "interaction_type"
+      ]
+    }
+  },
+  {
+    "name": "latest_news_collector",
+    "description": "Use this tool to retrieve the most recent articles and updates related to your chosen topic.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "description": "The subject matter for which you want to fetch news articles."
+        }
+      },
+      "required": [
+        "topic"
+      ]
+    }
+  },
+  {
+    "name": "visual_content_finder",
+    "description": "This tool enables you to search for images that match your specified query throughout the web.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "search_query": {
+          "type": "string",
+          "description": "The terms or phrases you want to use to find relevant images."
+        }
+      },
+      "required": [
+        "search_query"
+      ]
+    }
+  },
+  {
+    "name": "fetch_database_entries",
+    "description": "Fetches all entries from a defined database table, with options for filtering results as needed.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "table_name": {
+          "type": "string",
+          "description": "The name of the database table to retrieve records from."
+        },
+        "filter": {
+          "type": "string",
+          "description": "Optional criteria to filter the retrieved records."
+        }
+      },
+      "required": [
+        "table_name"
+      ]
+    }
+  },
+  {
+    "name": "lua_script_evaluator",
+    "description": "This tool executes Lua scripts in a controlled setting, returning either results or any errors encountered during execution.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "script": {
+          "type": "string",
+          "description": "The Lua script code that you wish to run."
+        }
+      },
+      "required": [
+        "script"
+      ]
+    }
+  },
+  {
+    "name": "current_weather_warnings",
+    "description": "This tool provides up-to-date severe weather warnings for a selected area, ensuring users are aware of hazardous conditions.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "The geographical area for which to retrieve weather alerts."
+        }
+      },
+      "required": [
+        "location"
+      ]
+    }
+  },
+  {
+    "name": "eval_performance",
+    "description": "A tool to manage the evaluation of employee performance, focusing on goal setting and gathering feedback.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "evaluation_criteria": {
+          "type": "string",
+          "description": "Criteria for evaluating performance."
+        }
+      },
+      "required": [
+        "evaluation_criteria"
+      ]
+    }
+  },
+  {
+    "name": "save_to_file",
+    "description": "Saves provided content to a designated file in a specified folder, creating the file if it doesn't exist.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "description": "The complete path to the file to write to."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content to write into the file."
+        }
+      },
+      "required": [
+        "file_path",
+        "content"
+      ]
+    }
+  },
+  {
+    "name": "run_python_script",
+    "description": "Executes a provided snippet of Python code in a controlled environment, returning the results.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "code_snippet": {
+          "type": "string",
+          "description": "The Python code to run."
+        }
+      },
+      "required": [
+        "code_snippet"
+      ]
+    }
+  },
+  {
+    "name": "lead_evaluation",
+    "description": "Assesses potential leads based on engagement levels and conversion probability, aiding sales teams in targeting efforts.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "lead_data": {
+          "type": "string",
+          "description": "Information on the lead for scoring."
+        }
+      },
+      "required": [
+        "lead_data"
+      ]
+    }
+  },
+  {
+    "name": "run_clojure_script",
+    "description": "Executes Clojure code in a secure environment and returns the results or any error messages generated during execution.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "clojure_code": {
+          "type": "string",
+          "description": "The Clojure code to execute."
+        }
+      },
+      "required": [
+        "clojure_code"
+      ]
+    }
+  }
+]

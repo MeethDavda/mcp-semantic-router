@@ -95,11 +95,3 @@ python src/build_index.py     # embeds tools, builds the index
 python src/benchmark.py       # runs the benchmark, writes results/
 python src/demo.py "send a message to a coworker"
 ```
-
-## Scope
-
-This is a portfolio project, not production software: no auth hardening, no
-fine-tuning, no agent framework, no real MCP servers wired in yet (the tool set is
-fully synthetic, generated via LLM). One embedding model, one tool-picking model, a
-plain numpy vector search — kept intentionally simple so every part of it is easy to
-explain.
